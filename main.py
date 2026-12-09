@@ -3,8 +3,8 @@ from telegram import Update
 from telegram.ext import Application, MessageHandler, filters, ContextTypes
 import io
 
-
-TOKEN = "9079838145:AAHrtpUd6mLcXtaJayuCcm7QYlOZBCO5Fg0"
+# COLOCA SEU TOKEN AQUI ENTRE AS ASPAS
+TOKEN = "9079838145:AAHAOyvFBK7zQ6LVT2Rate6VtXyC9kFOuDw"
 
 # Controle de quem já usou grátis
 uso_gratis = {}
@@ -33,7 +33,7 @@ async def corrigir(update: Update, context: ContextTypes.DEFAULT_TYPE):
         creditos[user_id] = tem_credito - 1
 
     # Se ainda é grátis, conta 1 uso
-    if vezes < 2:
+    if vezes < 3:
         uso_gratis[user_id] = vezes + 1
 
     doc = update.message.document
