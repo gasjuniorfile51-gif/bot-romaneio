@@ -1,4 +1,4 @@
-import os, re, io, requests, threading, unicodedata
+import os, io, requests, threading, unicodedata, asyncio
 from flask import Flask, request, jsonify
 from telegram import Update, InlineKeyboardButton, InlineKeyboardMarkup
 from telegram.ext import Application, CommandHandler, MessageHandler, CallbackQueryHandler, ContextTypes, filters
@@ -189,6 +189,7 @@ def rodar_bot():
     app.add_handler(CallbackQueryHandler(gerar_pix, pattern="^pix_"))
     app.add_handler(MessageHandler(filters.Document, receber_planilha))
     print("Bot ligado!")
+    asyncio.set_event_loop(asyncio.new_event_loop())
     app.run_polling()
 
 if __name__ == "__main__":
