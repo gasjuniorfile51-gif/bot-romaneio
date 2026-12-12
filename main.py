@@ -80,7 +80,7 @@ def separar_endereco(endereco):
     rua = partes[0] if len(partes) > 0 else ""
     numero = partes[1] if len(partes) > 1 else ""
     compl = ", ".join(partes[2:]) if len(partes) > 2 else ""
-       if re.search(r'apto|apartamento|bloco|torre', compl, re.IGNORECASE):
+    if re.search(r'apto|apartamento|bloco|torre', compl, re.IGNORECASE):
         compl = "Chamar no interfone ou deixar na portaria"
     return rua, numero, compl
 
