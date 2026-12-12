@@ -194,3 +194,5 @@ def rodar_bot():
 if __name__ == "__main__":
     threading.Thread(target=rodar_site, daemon=True).start()
     rodar_bot()
+
+# teste deploy
