@@ -78,9 +78,11 @@ def normalizar(txt):
 def separar_endereco(endereco):
     partes = [p.strip() for p in str(endereco).split(",")]
     rua = partes[0] if len(partes) > 0 else ""
-    numero = partes[1] if len(partes) > 1 else ""
-    compl = ", ".join(partes[2:]) if len(partes) > 2 else ""
-    if re.search(r'apto|apartamento|bloco|torre', compl, re.IGNORECASE):
+    resto = ", ".join(partes[1:]) if len(partes) > 1 else ""
+    m = re.search(r'(\d+)', resto)
+    numero = m.group(1) if m else ""
+    compl = resto[m.end():].strip(" ,-") if m else ""
+    if re.search(r'apto|apartamento|\bap\b|bloco|\bbl\b|torre', resto, re.IGNORECASE):
         compl = "Chamar no interfone ou deixar na portaria"
     return rua, numero, compl
 
